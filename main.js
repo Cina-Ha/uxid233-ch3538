@@ -33,9 +33,10 @@ const movies = {
     endDay: 20,
     text: "Flirty & Lively",
     pic: "images/porco.jpg",
+    audio: "audio/porcoHeli.mp3",
   },
   Ponyo: {
-    title: "Ponyo on the Cliff by the Sea", // The Best Month
+    title: "Ponyo", // The Best Month
     zodiac: "Cancer",
     startMonth: 6,
     startDay: 21,
@@ -44,6 +45,7 @@ const movies = {
     endDay: 22,
     text: "Dependable & Loyal",
     pic: "images/ponyos.jpg",
+    audio: "audio/ponyoWater.mp3",
   },
   Whisper_Heart: {
     title: "Whisper of the Heart", // warmth/creativity, slightly vain
@@ -55,6 +57,7 @@ const movies = {
     endDay: 22,
     text: "Creative & Vain",
     pic: "images/whisper.jpg",
+    audio: "audio/whisperWings.mp3",
   },
   Arrietty: {
     title: "The Secret World of Arrietty",
@@ -66,6 +69,7 @@ const movies = {
     endDay: 22,
     text: "Extroverted & Indecisive",
     pic: "images/arrietyworld.jpg",
+    audio: "audio/arrietyWaterDroplet.mp3",
   },
   Kiki: {
     title: "Kiki's Delivery Service", // good aesthetics, conflict avoidant, prone to fantasy
@@ -77,6 +81,7 @@ const movies = {
     endDay: 22,
     text: "Aesthetic & Daydreamer",
     pic: "images/kikiproj.jpg",
+    audio: "audio/kikiOven.mp3",
   },
   Princess_Kaguya: {
     title: "The Tale of Princess Kaguya",
@@ -88,6 +93,7 @@ const movies = {
     endDay: 21,
     text: "Calculated & Cautious",
     pic: "images/kaguya.jpg",
+    audio: "audio/kaguyaLeaves.mp3",
   },
   Howl: {
     title: "Howl's Moving Castle",
@@ -99,6 +105,7 @@ const movies = {
     endDay: 21,
     text: "Loving & Disciplined",
     pic: "images/howls.jpg",
+    audio: "audio/howlsFire.mp3",
   },
   Poppy: {
     title: "From Up on Poppy Hill",
@@ -110,6 +117,7 @@ const movies = {
     endDay: 19,
     text: "Mature & Driven",
     pic: "images/poppyhill.jpg",
+    audio: "audio/poppyShip.mp3",
   },
   Spirited: {
     title: "Spirited Away",
@@ -121,6 +129,7 @@ const movies = {
     endDay: 18,
     text: "Esoteric & Independent",
     pic: "images/spiritedaway.jpg",
+    audio: "audio/spiritedChatter.mp3",
   },
   Heron: {
     title: "The Boy and the Heron",
@@ -132,15 +141,16 @@ const movies = {
     endDay: 20,
     text: "Romantic & Superstitious",
     pic: "images/boyandheron.jpg",
+    audio: "audio/heronBird.mp3",
   },
 };
 
 const submitButton = document.querySelector("#getMovie");
 const output = document.querySelector("#output");
-const picOutput = document.querySelector("#signPicOutput");
 const dateInput = document.querySelector("#birthday");
 const zodiac_buttons = document.querySelector("#zodiac_buttons_container");
 let currentAudio = null; // Google Search AI ("How to make my "currentAudio" variable work in the "stop_all_sounds" function)
+let audioTimer = null; // Google Search AI ("How to make my "currentAudio" variable work in the "stop_all_sounds" function)
 
 function getMovieTitle(month, day) {
   for (const movie in movies) {
@@ -155,10 +165,32 @@ function getMovieTitle(month, day) {
 }
 
 function stopSounds() {
+  clearTimeout(audioTimer); // Google Search AI ("How to make my "currentAudio" variable work in the "stop_all_sounds" function)
   if (currentAudio) {
     currentAudio.pause();
     currentAudio.currentTime = 0;
   }
+}
+
+function playStopSound(mov) {
+  stopSounds();
+  if (mov.audio) {
+    currentAudio = new Audio(mov.audio);
+    currentAudio.play();
+
+    audioTimer = setTimeout(() => {
+      stopSounds();
+    }, 3000);
+  }
+}
+
+function displayMovieInfo(mov) {
+  const myParagraph = document.createElement("p");
+  const myImage = document.createElement("img");
+  myImage.src = mov.pic;
+  myParagraph.textContent = `Your movie is ${mov.title}. You are a ${mov.zodiac}, ${mov.text}.`;
+  output.replaceChildren(myParagraph, myImage);
+  playStopSound(mov);
 }
 
 function create_Zodiac_Button() {
@@ -168,16 +200,8 @@ function create_Zodiac_Button() {
     abc.textContent = mov.title;
     zodiac_buttons.appendChild(abc);
     abc.addEventListener("click", () => {
-      const myParagraph = document.createElement("p");
-      const myImage = document.createElement("img");
-      myImage.src = mov.pic;
-      myParagraph.textContent = `Your movie is ${mov.title}. You're a ${mov.zodiac}, ${mov.text}.`;
-      output.replaceChildren(myParagraph, myImage);
-      stopSounds();
-      if (mov.audio) {
-        currentAudio = new Audio(mov.audio);
-        currentAudio.play();
-      }
+      displayMovieInfo(mov);
+      playStopSound(mov);
     });
   }
 }
@@ -188,25 +212,12 @@ submitButton.addEventListener("click", () => {
     const error = document.createElement("p");
     error.textContent = "Error: Please enter a birthday.";
     output.replaceChildren(error); // https://www.w3schools.com/jsref/met_node_replacechild.asp
-    picOutput.replaceChildren();
   } else {
-    const selectedDate = new Date(dateInput.value);
     const [year, month, day] = dateInput.value.split("-").map(Number);
-    const moviePull = getMovieTitle(month, day);
-    const myParagraph = document.createElement("p");
-    const myImage = document.createElement("img");
-    myImage.src = moviePull.pic;
-    myParagraph.textContent = `Your movie is ${moviePull.title}. You are a ${moviePull.zodiac}, ${moviePull.text}.`;
-    output.replaceChildren(myParagraph, myImage);
-    stopSounds();
-
-    if (moviePull.audio) {
-      currentAudio = new Audio(moviePull.audio);
-      currentAudio.play();
-    }
+    const movieSelect = getMovieTitle(month, day);
+    displayMovieInfo(movieSelect);
+    playStopSound(movieSelect);
   }
 });
 
 create_Zodiac_Button();
-
-// ADD LOCALSTORE FOR EXTRA CREDIT!!!!!!!!!!!!!!!!!!

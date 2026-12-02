@@ -29,3 +29,5 @@ Week 7: No AI Used.
 Week 8: No AI Used.
 
 Week 9: Google Search AI ("How to make my "currentAudio" variable work in the "stop_all_sounds" function).
+
+Week 10: Google Search AI ("How to make my "currentAudio" variable work in the "stop_all_sounds" function). (Audio was slightly choppy/finnicky)

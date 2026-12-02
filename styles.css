@@ -19,6 +19,9 @@
   box-sizing: border-box;
 }
 
+.jpg {
+}
+
 body {
   text-align: center;
   background-color: var(--primary-color);
@@ -77,8 +80,15 @@ img {
   size: 50px;
 }
 
-#zodiac_buttons_container {
+.helpButton {
+  margin-bottom: 1rem;
+  padding-inline: 10px;
 }
 
-#zodiac_buttons_container button {
+button {
+  padding: 5px 6px;
+  margin: 8px 5px;
+  font-weight: var(--font-bold);
+  border-radius: 100px;
+  color: var(--primary-color);
 }
