@@ -80,9 +80,43 @@ img {
   size: 50px;
 }
 
-.helpButton {
+li {
+  padding-bottom: 0.75rem;
+}
+
+.lastLi {
+  padding-bottom: 0rem;
+}
+
+.hamburger-icon {
+  background-color: var(--basic-white);
+  color: var(--primary-color);
+  padding: 0.35rem 1rem;
+  border-radius: 50px;
+  cursor: pointer;
+  max-width: fit-content;
+  margin-inline: auto;
   margin-bottom: 1rem;
-  padding-inline: 10px;
+}
+
+.hamburger-icon p {
+  margin: 0;
+}
+
+.menu-links {
+  max-height: 0;
+  max-width: 50%;
+  margin-inline: auto;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  border-radius: 10px;
+  transition: all 0.3 ease-in-out;
+}
+
+.menu-links.open {
+  max-height: fit-content;
+  background-color: var(--basic-white);
+  color: var(--primary-color);
 }
 
 button {

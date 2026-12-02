@@ -11,7 +11,30 @@
       <h1 class="head1">Studio Ghibli Movie Generator</h1>
       <h2 class="head2">Input your birthday and get a Studio Ghibli movie!</h2>
       <p class="help">How do I use this?</p>
-      <button class="helpButton">HELP</button>
+      <div class="hamburger-menu">
+        <div class="hamburger-icon" onclick="toggleMenu()">
+          <p class="titleHelp">HELP!</p>
+        </div>
+        <div class="menu-links">
+          <p>How do I use this Movie Generator?</p>
+          <ol>
+            <li>
+              Click on the calendar box right next to "Enter my birthday" and
+              select your birthday
+            </li>
+            <li class="lastLi">
+              Click "Get Movie..." to see which Studio Ghibli movie matches you
+              best based on your birthday
+            </li>
+          </ol>
+          <p>OR</p>
+          <p>
+            Select the movie from the 12 labeled buttons below that you think
+            fits you best and see how well you know yourself. Each button will
+            output its movie poster, sign, and character traits.
+          </p>
+        </div>
+      </div>
     </section>
     <label for="birthday">Enter your birthday:</label>
     <input type="date" id="birthday" />

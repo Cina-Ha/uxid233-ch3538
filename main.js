@@ -145,6 +145,13 @@ const movies = {
   },
 };
 
+function toggleMenu() {
+  const menu = document.querySelector(".menu-links");
+  const icon = document.querySelector(".hamburger-icon");
+  menu.classList.toggle("open");
+  icon.classList.toggle("open");
+}
+
 const submitButton = document.querySelector("#getMovie");
 const output = document.querySelector("#output");
 const dateInput = document.querySelector("#birthday");
